@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en" style="overscroll-behavior: contain;">
+
+    <!-- SET title=Datenschutz | RecMaths Zürich -->
+    <!-- SET description=Data Privacy page for recmaths.ch -->
+    <!-- BEGIN default_head -->
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8">
+        <title>Datenschutz | RecMaths Zürich</title>
+        <meta name="description" content="Data Privacy page for recmaths.ch">
+        <link rel="icon" type="image/svg" href="../assets/logo/favicon.ico">
+        <link rel="stylesheet" href="../default_style.css">
+        
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    </head>
+    <!-- END -->
+
+    <body>
+
+        <!-- BEGIN default_header -->
+        <header class="at-top">
+            <div class="header-content">
+                <a href="../" class="logo-container">
+                    <img src="../assets/logo/logo.svg" class="logo" alt="Recreational Math Zürich Logo" />
+                    <div class="logo-text" href="../">RecMaths Zürich</div>
+                </a>
+                <div class="link-island">
+                    <a href="https://chat.whatsapp.com/CIGv32Pj84x2Ee4H5B6oRA">
+                        <span lang="en">Join</span>
+                        <span lang="de">Beitreten</span>
+                    </a>
+        
+                    <a class="change-lang-button"></a>
+                </div>
+                <div class="hamburger-icon" tabindex="0">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+            <div class="header-drop-menu">
+                <a lang="en" href="https://chat.whatsapp.com/CIGv32Pj84x2Ee4H5B6oRA">Join Club</a>
+        
+                <a lang="de" href="https://chat.whatsapp.com/CIGv32Pj84x2Ee4H5B6oRA">Beitreten</a>
+        
+                <a class="change-lang-button"></a>
+            </div>
+        </header>
+        <div class="header-placeholder"></div>
+        
+        <script>
+            {
+                const changeLangButtons = document.querySelectorAll(".change-lang-button")
+                for (const changeLangButton of changeLangButtons) {
+                    changeLangButton.onclick = event => {
+                        const languages = ["en", "de"]
+                        const currStyle = localStorage.getItem("lang") || languages[0]
+                        const nextIndex = (languages.indexOf(currStyle) + 1) % languages.length
+                        const nextNextIndex = (languages.indexOf(currStyle) + 2) % languages.length
+                        localStorage.setItem("lang", languages[nextIndex])
+                        document.documentElement.lang = localStorage.getItem("lang")
+        
+                        changeLangButton.animate([
+                            { transform: "rotateX(0deg)" },
+                            { transform: "rotateX(360deg)" }
+                        ], {
+                            easing: "ease-in-out",
+                            duration: 350,
+                            fill: "forwards"
+                        })
+        
+                        event.preventDefault()
+                    }
+                }
+        
+                const header = document.querySelector("header")
+                const hamburger = document.querySelector(".hamburger-icon")
+                const headerDropMenu = document.querySelector(".header-drop-menu")
+        
+                hamburger.onclick = () => {
+                    header.classList.toggle("expanded")
+                    hamburger.classList.toggle("x")
+                    headerDropMenu.classList.toggle("visible")
+                }
+        
+                const getLastUrlBit = href => href.split("/").filter(s => s).slice(-1)[0]
+                for (const a of document.querySelectorAll("header .link-island a")) {
+                    if (getLastUrlBit(a.href) == getLastUrlBit(location.href)) {
+                        a.classList.add("current")
+                    }
+                }
+        
+                addEventListener("scroll", () => {
+                    // on bouncy browser views (e.g. latest safari),
+                    // window.scrollY can be negative during the bouncing animation!
+        
+                    if (window.scrollY <= 0) {
+                        header.classList.add("at-top")
+                        headerDropMenu.classList.add("at-top")
+                    } else {
+                        header.classList.remove("at-top")
+                        headerDropMenu.classList.remove("at-top")
+                    }
+                })
+            }
+        </script>
+        <!-- END -->
+        
+        <main>
+            <h1>Datenschutzerklärung</h1>
+            <p>Stand: 2. Juni 2025</p><h2>Inhaltsübersicht</h2>
+            <ul class="index"><li><a class="index-link" href="#m3">Verantwortlicher</a></li><li><a class="index-link" href="#mOverview">Übersicht der Verarbeitungen</a></li><li><a class="index-link" href="#m2427">Maßgebliche Rechtsgrundlagen</a></li><li><a class="index-link" href="#m12">Allgemeine Informationen zur Datenspeicherung und Löschung</a></li><li><a class="index-link" href="#m225">Bereitstellung des Onlineangebots und Webhosting</a></li><li><a class="index-link" href="#m136">Präsenzen in sozialen Netzwerken (Social Media)</a></li></ul><h2 id="m3">Verantwortlicher</h2><p>Noel Friedrich<br>8006 Zürich<br>Schweiz</p>
+            <p>Vertretungsberechtigte Personen: Vereinsvorstand</p>
+            <p>E-Mail-Adresse: <a href="mailto:recmaths.zurich@gmail.com">recmaths.zurich@gmail.com</a></p>
+            <p>Impressum: <a href="https://recmaths.ch/impressum/" target="_blank">https://recmaths.ch/impressum/</a></p>
+
+            <h2 id="mOverview">Übersicht der Verarbeitungen</h2><p>Die nachfolgende Übersicht fasst die Arten der verarbeiteten Daten und die Zwecke ihrer Verarbeitung zusammen und verweist auf die betroffenen Personen.</p><h3>Arten der verarbeiteten Daten</h3>
+            <ul><li>Kontaktdaten.</li><li>Inhaltsdaten.</li><li>Nutzungsdaten.</li><li>Meta-, Kommunikations- und Verfahrensdaten.</li><li>Protokolldaten.</li></ul><h3>Kategorien betroffener Personen</h3><ul><li>Nutzer.</li></ul><h3>Zwecke der Verarbeitung</h3><ul><li>Kommunikation.</li><li>Sicherheitsmaßnahmen.</li><li>Feedback.</li><li>Bereitstellung unseres Onlineangebotes und Nutzerfreundlichkeit.</li><li>Informationstechnische Infrastruktur.</li><li>Öffentlichkeitsarbeit.</li></ul><h2 id="m2427">Maßgebliche Rechtsgrundlagen</h2><p><strong>Maßgebliche Rechtsgrundlagen nach dem Schweizer Datenschutzgesetz: </strong>Wenn Sie sich in der Schweiz befinden, bearbeiten wir Ihre Daten auf Grundlage des Bundesgesetzes über den Datenschutz (kurz „Schweizer DSG"). Anders als beispielsweise die DSGVO sieht das Schweizer DSG grundsätzlich nicht vor, dass eine Rechtsgrundlage für die Bearbeitung der Personendaten genannt werden muss und die Bearbeitung von Personendaten nach Treu und Glauben durchgeführt wird, rechtmäßig und verhältnismäßig ist (Art. 6 Abs. 1 und 2 des Schweizer DSG). Zudem werden Personendaten von uns nur zu einem bestimmten, für die betroffene Person erkennbaren Zweck beschafft und nur so bearbeitet, wie es mit diesem Zweck vereinbar ist (Art. 6 Abs. 3 des Schweizer DSG).</p>
+
+            <h2 id="m12">Allgemeine Informationen zur Datenspeicherung und Löschung</h2><p>Wir löschen personenbezogene Daten, die wir verarbeiten, gemäß den gesetzlichen Bestimmungen, sobald die zugrundeliegenden Einwilligungen widerrufen werden oder keine weiteren rechtlichen Grundlagen für die Verarbeitung bestehen. Dies betrifft Fälle, in denen der ursprüngliche Verarbeitungszweck entfällt oder die Daten nicht mehr benötigt werden. Ausnahmen von dieser Regelung bestehen, wenn gesetzliche Pflichten oder besondere Interessen eine längere Aufbewahrung oder Archivierung der Daten erfordern.</p>
+            <p>Insbesondere müssen Daten, die aus handels- oder steuerrechtlichen Gründen aufbewahrt werden müssen oder deren Speicherung notwendig ist zur Rechtsverfolgung oder zum Schutz der Rechte anderer natürlicher oder juristischer Personen, entsprechend archiviert werden.</p>
+            <p>Unsere Datenschutzhinweise enthalten zusätzliche Informationen zur Aufbewahrung und Löschung von Daten, die speziell für bestimmte Verarbeitungsprozesse gelten.</p>
+            <p>Bei mehreren Angaben zur Aufbewahrungsdauer oder Löschungsfristen eines Datums, ist stets die längste Frist maßgeblich.</p>
+            <p>Beginnt eine Frist nicht ausdrücklich zu einem bestimmten Datum und beträgt sie mindestens ein Jahr, so startet sie automatisch am Ende des Kalenderjahres, in dem das fristauslösende Ereignis eingetreten ist. Im Fall laufender Vertragsverhältnisse, in deren Rahmen Daten gespeichert werden, ist das fristauslösende Ereignis der Zeitpunkt des Wirksamwerdens der Kündigung oder sonstige Beendigung des Rechtsverhältnisses.</p>
+            <p>Daten, die nicht mehr für den ursprünglich vorgesehenen Zweck, sondern aufgrund gesetzlicher Vorgaben oder anderer Gründe aufbewahrt werden, verarbeiten wir ausschließlich zu den Gründen, die ihre Aufbewahrung rechtfertigen.</p>
+            <p><strong>Weitere Hinweise zu Verarbeitungsprozessen, Verfahren und Diensten:</strong></p><ul class="m-elements"><li><strong>Aufbewahrung und Löschung von Daten: </strong>Die folgenden allgemeinen Fristen gelten für die Aufbewahrung und Archivierung nach dem Schweizer Recht:<ul> <li>10 Jahre - Aufbewahrungsfrist für Bücher und Aufzeichnungen, Jahresabschlüsse, Inventare, Lageberichte, Eröffnungsbilanzen, Buchungsbelege und Rechnungen sowie alle erforderlichen Arbeitsanweisungen und sonstigen Organisationsunterlagen (Art. 958f des Schweizerischen Obligationenrechts (OR)).</li><li>10 Jahre - Daten, die zur Berücksichtigung potenzieller Schadenersatzansprüche oder ähnlicher vertraglicher Ansprüche und Rechte notwendig sind, sowie für die Bearbeitung damit verbundener Anfragen, basierend auf früheren Geschäftserfahrungen und den üblichen Branchenpraktiken, werden für den Zeitraum der gesetzlichen Verjährungsfrist von zehn Jahren gespeichert, es sei denn, eine kürzere Frist von fünf Jahren ist maßgeblich, die in bestimmten Fällen einschlägig ist (Art. 127, 130 OR). Mit Ablauf von fünf Jahren verjähren die Forderungen für Miet-, Pacht- und Kapitalzinse sowie andere periodische Leistungen, aus Lieferung von Lebensmitteln, für Beköstigung und für Wirtsschulden, sowie aus Handwerksarbeit, Kleinverkauf von Waren, ärztlicher Besorgung, Berufsarbeiten von Anwälten, Rechtsagenten, Prokuratoren und Notaren und aus dem Arbeitsverhältnis von Arbeitnehmern (Art. 128 OR).</li> </ul></li></ul>
+            <h2 id="m225">Bereitstellung des Onlineangebots und Webhosting</h2><p>Wir verarbeiten die Daten der Nutzer, um ihnen unsere Online-Dienste zur Verfügung stellen zu können. Zu diesem Zweck verarbeiten wir die IP-Adresse des Nutzers, die notwendig ist, um die Inhalte und Funktionen unserer Online-Dienste an den Browser oder das Endgerät der Nutzer zu übermitteln.</p>
+            <ul class="m-elements"><li><strong>Verarbeitete Datenarten:</strong> Nutzungsdaten (z. B. Seitenaufrufe und Verweildauer, Klickpfade, Nutzungsintensität und -frequenz, verwendete Gerätetypen und Betriebssysteme, Interaktionen mit Inhalten und Funktionen); Meta-, Kommunikations- und Verfahrensdaten (z. B. IP-Adressen, Zeitangaben, Identifikationsnummern, beteiligte Personen). Protokolldaten (z. B. Logfiles betreffend Logins oder den Abruf von Daten oder Zugriffszeiten.).</li><li><strong>Betroffene Personen:</strong> Nutzer (z. B. Webseitenbesucher, Nutzer von Onlinediensten).</li><li><strong>Zwecke der Verarbeitung:</strong> Bereitstellung unseres Onlineangebotes und Nutzerfreundlichkeit; Informationstechnische Infrastruktur (Betrieb und Bereitstellung von Informationssystemen und technischen Geräten (Computer, Server etc.)). Sicherheitsmaßnahmen.</li><li><strong>Aufbewahrung und Löschung:</strong> Löschung entsprechend Angaben im Abschnitt "Allgemeine Informationen zur Datenspeicherung und Löschung".</li><li class=""><strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).</li></ul><p><strong>Weitere Hinweise zu Verarbeitungsprozessen, Verfahren und Diensten:</strong></p><ul class="m-elements"><li><strong>Erhebung von Zugriffsdaten und Logfiles: </strong>Der Zugriff auf unser Onlineangebot wird in Form von sogenannten "Server-Logfiles" protokolliert. Zu den Serverlogfiles können die Adresse und der Name der abgerufenen Webseiten und Dateien, Datum und Uhrzeit des Abrufs, übertragene Datenmengen, Meldung über erfolgreichen Abruf, Browsertyp nebst Version, das Betriebssystem des Nutzers, Referrer URL (die zuvor besuchte Seite) und im Regelfall IP-Adressen und der anfragende Provider gehören. Die Serverlogfiles können zum einen zu Sicherheitszwecken eingesetzt werden, z. B. um eine Überlastung der Server zu vermeiden (insbesondere im Fall von missbräuchlichen Angriffen, sogenannten DDoS-Attacken), und zum anderen, um die Auslastung der Server und ihre Stabilität sicherzustellen; <span class=""><strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO). </span><strong>Löschung von Daten:</strong> Logfile-Informationen werden für die Dauer von maximal 30 Tagen gespeichert und danach gelöscht oder anonymisiert. Daten, deren weitere Aufbewahrung zu Beweiszwecken erforderlich ist, sind bis zur endgültigen Klärung des jeweiligen Vorfalls von der Löschung ausgenommen.</li></ul>
+            <h2 id="m136">Präsenzen in sozialen Netzwerken (Social Media)</h2><p>Wir unterhalten Onlinepräsenzen innerhalb sozialer Netzwerke und verarbeiten in diesem Rahmen Nutzerdaten, um mit den dort aktiven Nutzern zu kommunizieren oder Informationen über uns anzubieten.</p>
+            <p>Wir weisen darauf hin, dass dabei Nutzerdaten außerhalb des Raumes der Europäischen Union verarbeitet werden können. Hierdurch können sich für die Nutzer Risiken ergeben, weil so zum Beispiel die Durchsetzung der Nutzerrechte erschwert werden könnte.</p>
+            <p>Ferner werden die Daten der Nutzer innerhalb sozialer Netzwerke im Regelfall für Marktforschungs- und Werbezwecke verarbeitet. So können beispielsweise anhand des Nutzungsverhaltens und sich daraus ergebender Interessen der Nutzer Nutzungsprofile erstellt werden. Letztere finden möglicherweise wiederum Verwendung, um etwa Werbeanzeigen innerhalb und außerhalb der Netzwerke zu schalten, die mutmaßlich den Interessen der Nutzer entsprechen. Daher werden im Regelfall Cookies auf den Rechnern der Nutzer gespeichert, in denen das Nutzungsverhalten und die Interessen der Nutzer gespeichert werden. Zudem können in den Nutzungsprofilen auch Daten unabhängig der von den Nutzern verwendeten Geräten gespeichert werden (insbesondere, wenn sie Mitglieder der jeweiligen Plattformen und dort eingeloggt sind).</p>
+            <p>Für eine detaillierte Darstellung der jeweiligen Verarbeitungsformen und der Widerspruchsmöglichkeiten (Opt-out) verweisen wir auf die Datenschutzerklärungen und Angaben der Betreiber der jeweiligen Netzwerke.</p>
+            <p>Auch im Fall von Auskunftsanfragen und der Geltendmachung von Betroffenenrechten weisen wir darauf hin, dass diese am effektivsten bei den Anbietern geltend gemacht werden können. Nur Letztere haben jeweils Zugriff auf die Nutzerdaten und können direkt entsprechende Maßnahmen ergreifen und Auskünfte geben. Sollten Sie dennoch Hilfe benötigen, dann können Sie sich an uns wenden.</p>
+            <ul class="m-elements"><li><strong>Verarbeitete Datenarten:</strong> Kontaktdaten (z. B. Post- und E-Mail-Adressen oder Telefonnummern); Inhaltsdaten (z. B. textliche oder bildliche Nachrichten und Beiträge sowie die sie betreffenden Informationen, wie z. B. Angaben zur Autorenschaft oder Zeitpunkt der Erstellung). Nutzungsdaten (z. B. Seitenaufrufe und Verweildauer, Klickpfade, Nutzungsintensität und -frequenz, verwendete Gerätetypen und Betriebssysteme, Interaktionen mit Inhalten und Funktionen).</li><li><strong>Betroffene Personen:</strong> Nutzer (z. B. Webseitenbesucher, Nutzer von Onlinediensten).</li><li><strong>Zwecke der Verarbeitung:</strong> Kommunikation; Feedback (z. B. Sammeln von Feedback via Online-Formular). Öffentlichkeitsarbeit.</li><li><strong>Aufbewahrung und Löschung:</strong> Löschung entsprechend Angaben im Abschnitt "Allgemeine Informationen zur Datenspeicherung und Löschung".</li><li class=""><strong>Rechtsgrundlagen:</strong> Berechtigte Interessen (Art. 6 Abs. 1 S. 1 lit. f) DSGVO).</li></ul>
+            <p class="seal"><a href="https://datenschutz-generator.de/" title="Rechtstext von Dr. Schwenke - für weitere Informationen bitte anklicken." target="_blank" rel="noopener noreferrer nofollow">Erstellt mit kostenlosem Datenschutz-Generator.de von Dr. Thomas Schwenke</a></p>
+        </main>
+
+        <!-- BEGIN default_footer -->
+        <footer>
+            <div class="link-grid">
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Socials</span>
+                        <span lang="de">Medien</span>
+                    </div>
+                    <a class="group-item" href="https://www.instagram.com/recmaths.zurich/">
+                        <span lang="en">Instagram</span>
+                        <span lang="de">Instagram</span>
+                    </a>
+                    <a class="group-item" href="https://chat.whatsapp.com/CIGv32Pj84x2Ee4H5B6oRA">
+                        <span lang="en">WhatsApp</span>
+                        <span lang="de">WhatsApp</span>
+                    </a>
+                </div>
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Contact</span>
+                        <span lang="de">Kontakt</span>
+                    </div>
+                    <a class="group-item" href="https://www.instagram.com/recmaths.zurich/">
+                        <span lang="en">Instagram Chat</span>
+                        <span lang="de">Instagram Chat</span>
+                    </a>
+                    <a class="group-item" href="mailto:recmaths.zurich@gmail.com">
+                        <span lang="en">Email</span>
+                        <span lang="de">Email</span>
+                    </a>
+                </div>
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Legal</span>
+                        <span lang="de">Legales</span>
+                    </div>
+                    <a class="group-item" href="../impressum">
+                        <span lang="en">Imprint</span>
+                        <span lang="de">Impressum</span>
+                    </a>
+                    <a class="group-item" href="../data-privacy">
+                        <span lang="en">Data-Privacy</span>
+                        <span lang="de">Datenschutz</span>
+                    </a>
+                    <a class="group-item" href="../assets/statuten.pdf">
+                        <span lang="en">Statutes</span>
+                        <span lang="de">Statuten</span>
+                    </a>
+                </div>
+            </div>
+            <hr>
+            <div class="footer-text">
+                <span lang="en" class="text">Made for RecMaths Zurich</span>
+                <span lang="de" class="text">Erstellt für RecMaths Zürich</span>
+                <button class="theme-changer" id="change-style-a">
+                    <span lang="en">Change Theme</span>
+                    <span lang="de">Hell/Dunkel</span>
+                </button>
+            </div>
+        </footer>
+        
+        <script>
+            document.getElementById("change-style-a").onclick = event => {
+                const styles = ["light", "dark"]
+                const currStyle = localStorage.getItem("style") || "light"
+                const nextIndex = (styles.indexOf(currStyle) + 1) % styles.length
+                localStorage.setItem("style", styles[nextIndex])
+                document.body.dataset.style = localStorage.getItem("style") || "light"
+        
+                event.preventDefault()
+            }
+        </script>
+        <!-- END -->
+
+        <!-- BEGIN game_of_life_background -->
+        <canvas id="game-of-life-background"></canvas>
+        
+        <style>
+            #game-of-life-background {
+                width: 100%;
+                height: 100%;
+                position: fixed;
+                z-index: 0;
+            }
+        </style>
+        
+        <script>
+        {
+            const gridSize = {x: 40, y: 100}
+            const onColor = "rgba(0, 0, 0, 1)"
+            const offColor = "rgba(255, 255, 255, 0.9)"
+        
+            const TRANSPARENCY = 0.2
+        
+            const logoColors = ["#90e979", "#62db3d", "#18556d", "#c22ff1", "#201131", "#4273b5", "#223759", "#080d15", "#020305"]
+            const randomLogoOffset = Math.floor(Math.random() * logoColors.length)
+        
+            const greyScales = Array.from({length: gridSize.x * gridSize.y}).map(() => `rgba(0, 0, 0, ${Math.random() * 0.1 + 0.05})`)
+        
+            function randomLogoColor() {
+                const randomIndex = Math.floor(Math.random() * logoColors.length)
+                return logoColors[randomIndex]
+            }
+        
+            let canvas = document.getElementById("game-of-life-background")
+            let context = canvas.getContext("2d")
+        
+            let grid = new Uint8Array(gridSize.x * gridSize.y)
+        
+            function setGrid(grid, x, y, on=true) {
+                const i = (y * gridSize.x) + x
+                grid[i] = on ? 1 : 0
+            }
+        
+            function getGrid(grid, x, y) {
+                if (x < 0 || y < 0 || x > gridSize.x - 1 || y > gridSize.y) {
+                    return false
+                }
+        
+                const i = (y * gridSize.x) + x
+                return grid[i] == 1
+            }
+        
+            const neighbourDirections = [
+                [1, 1], [1, 0], [1, -1], [0, -1],
+                [0, 1], [-1, 1], [-1, 0], [-1, -1]
+            ]
+        
+            function getSorroundingSum(grid, x, y) {
+                let sum = 0
+                for (const [dx, dy] of neighbourDirections) {
+                    sum += getGrid(grid, x + dx, y + dy)
+                }
+                return sum
+            }
+        
+            function applyGridRules() {
+                const newGrid = new Uint8Array(grid.length)
+                for (let x = 0; x < gridSize.x; x++) {
+                    for (let y = 0; y < gridSize.y; y++) {
+                        const sorroundingSum = getSorroundingSum(grid, x, y)
+                        if (getGrid(grid, x, y)) {
+                            if (sorroundingSum < 2) {
+                                // setGrid(newGrid, x, y, false)
+                            } else if (sorroundingSum > 3) {
+                                // setGrid(newGrid, x, y, false)
+                            } else {
+                                setGrid(newGrid, x, y, true)
+                            }
+                        } else {
+                            if (sorroundingSum == 3) {
+                                setGrid(newGrid, x, y, true)
+                            }
+                        }
+                    }
+                }
+                grid = newGrid
+            }
+        
+            function updateCanvas() {
+                context.clearRect(0, 0, canvas.width, canvas.height)
+        
+                const cellWidth = canvas.width / gridSize.x
+                const cellHeight = cellWidth // canvas.height / gridSize.y
+        
+                context.globalAlpha = TRANSPARENCY
+                for (let x = 0; x < gridSize.x; x++) {
+                    for (let y = 0; y < gridSize.y; y++) {
+                        const value = getGrid(grid, x, y)
+                        if (value) {
+                            context.fillStyle = logoColors[(y * gridSize.x + x + randomLogoOffset) % logoColors.length]
+                        } else {
+                            context.fillStyle = greyScales[(y * gridSize.x + x) % greyScales.length]
+                        }
+        
+                        context.fillRect(
+                            x * cellWidth,
+                            y * cellHeight,
+                            cellWidth,
+                            cellHeight
+                        )
+                    }
+                }
+                context.globalAlpha = 1
+            }
+        
+            const GUN = "------------------------X/----------------------X-X/------------XX------XX------------XX/-----------X---X----XX------------XX/XX--------X-----X---XX/XX--------X---X-XX----X-X/----------X-----X-------X/-----------X---X/------------XX"
+        
+            const gunOffset = {x: 2, y: 2}
+            const gunLines = GUN.split("/")
+        
+            for (let i = 0; i < gunLines.length; i++) {
+                for (let j = 0; j < gunLines[i].length; j++) {
+                    if (gunLines[i][j] == "X") {
+                        setGrid(grid, j + gunOffset.x, i + gunOffset.y, true)
+                    }
+                }
+            }
+        
+            const urlParams = new URLSearchParams(location.search)
+            const highSpeedModeActive = urlParams.has("highspeed")
+        
+            const updateIntervalMs = highSpeedModeActive ? 100 : 1000
+        
+            let loopTimeout = null
+        
+            function loop() {
+                updateCanvas()
+                applyGridRules()
+        
+                loopTimeout = setTimeout(loop, updateIntervalMs)
+            }
+        
+            loop()
+        
+            canvas.addEventListener("click", event => {
+                const rect = canvas.getBoundingClientRect()
+                const clickPos = {
+                    x: event.clientX - rect.left,
+                    y: event.clientY - rect.top
+                }
+        
+                const gridPos = {
+                    x: Math.floor(clickPos.x / (canvas.width / gridSize.x)),
+                    y: Math.floor(clickPos.y / (canvas.width / gridSize.x)),
+                }
+        
+                const value = getGrid(grid, gridSize.x, gridSize.y)
+                setGrid(grid, gridPos.x, gridPos.y, !value)
+                
+                if (loopTimeout !== null) {
+                    clearTimeout(loopTimeout)
+                }
+        
+                loopTimeout = setTimeout(loop, updateIntervalMs)
+        
+                updateCanvas()
+            })
+            
+            function resizeCanvas() {
+                canvas.width = canvas.clientWidth
+                canvas.height = canvas.clientHeight
+                updateCanvas()
+            }
+        
+            resizeCanvas()
+            window.addEventListener("resize", resizeCanvas)
+        }
+        </script>
+        <!-- END -->
+        
+        <!-- BEGIN default_js -->
+        <script>
+            const URL_BASE_PATH = "../"
+        
+            {
+                // update theme
+                if (localStorage.getItem("style") == null) {
+                    // const prefersDarkMode = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                    localStorage.setItem("style", "light")
+                }
+                document.body.dataset.style = localStorage.getItem("style")
+        
+                // update language
+                if (localStorage.getItem("lang") == null) {
+                    const userDefaultLang = navigator.language || navigator.userLanguage
+                    if (userDefaultLang.startsWith("de")) {
+                        localStorage.setItem("lang", "de")
+                    } else {
+                        localStorage.setItem("lang", "en")
+                    }
+                }
+                document.documentElement.lang = localStorage.getItem("lang")
+        
+        
+                // replace CSS "100vh" with actual inner height in px
+                // (-1 to prevent inaccuracies in some browsers)
+                const updateInnerHeight = () => {
+                    const height = window.screen?.availHeight || window.innerHeight
+                    document.body.style.setProperty("--full-height", `${height - 1}px`)
+                }
+                updateInnerHeight()
+                addEventListener("resize", updateInnerHeight)
+        
+                // register service worker for PWA functionality
+                if ("serviceWorker" in navigator) {
+                    navigator.serviceWorker.register("../service_worker.js")
+                }
+        
+                // make smooth jump links work
+                for (const element of document.querySelectorAll(".smooth-jump")) {
+                    console.log(element)
+                    if (!element.dataset.jumpTo) continue
+                    const target = document.querySelector(element.dataset.jumpTo)
+                    if (!target) continue
+                    element.addEventListener("click", () => {
+                        target.scrollIntoView({
+                            behavior: "smooth"
+                        })
+                    })
+                }
+        
+                // enable mobile debugging
+                const urlParams = new URLSearchParams(window.location.href)
+                if (urlParams.has("show_errors")) {
+                    function log(msg) {
+                        const textNode = document.createElement("div")
+                        textNode.textContent = msg
+                        document.body.appendChild(textNode)
+                    }
+        
+                    log("Activated Alert Debug Mode")
+                    addEventListener("error", event => {
+                        log(`[L${event.lineno} C${event.colno}] ${event.message} (${event.filename})`)
+                    })
+                }
+            }
+        </script>
+        <!-- END -->
+    </body>
+
+</html>
