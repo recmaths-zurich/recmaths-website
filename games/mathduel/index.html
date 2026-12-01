@@ -376,7 +376,7 @@
             const onColor = "rgba(0, 0, 0, 1)"
             const offColor = "rgba(255, 255, 255, 0.9)"
         
-            const TRANSPARENCY = 0.2
+            let GAME_OF_LIFE_TRANSPARENCY = 0.2
         
             const logoColors = ["#90e979", "#62db3d", "#18556d", "#c22ff1", "#201131", "#4273b5", "#223759", "#080d15", "#020305"]
             const randomLogoOffset = Math.floor(Math.random() * logoColors.length)
@@ -443,13 +443,15 @@
                 grid = newGrid
             }
         
+            let BLACK_WHITE_MODE = false
+        
             function updateCanvas() {
                 context.clearRect(0, 0, canvas.width, canvas.height)
         
                 const cellWidth = canvas.width / gridSize.x
                 const cellHeight = cellWidth // canvas.height / gridSize.y
         
-                context.globalAlpha = TRANSPARENCY
+                context.globalAlpha = GAME_OF_LIFE_TRANSPARENCY
                 for (let x = 0; x < gridSize.x; x++) {
                     for (let y = 0; y < gridSize.y; y++) {
                         const value = getGrid(grid, x, y)
@@ -457,6 +459,14 @@
                             context.fillStyle = logoColors[(y * gridSize.x + x + randomLogoOffset) % logoColors.length]
                         } else {
                             context.fillStyle = greyScales[(y * gridSize.x + x) % greyScales.length]
+                        }
+        
+                        if (BLACK_WHITE_MODE) {
+                            if (value) {
+                                context.fillStyle = "black"
+                            } else {
+                                context.fillStyle = "white"
+                            }
                         }
         
                         context.fillRect(
@@ -475,18 +485,22 @@
             const gunOffset = {x: 2, y: 2}
             const gunLines = GUN.split("/")
         
-            for (let i = 0; i < gunLines.length; i++) {
-                for (let j = 0; j < gunLines[i].length; j++) {
-                    if (gunLines[i][j] == "X") {
-                        setGrid(grid, j + gunOffset.x, i + gunOffset.y, true)
+            function spawnGliderGun() {
+                for (let i = 0; i < gunLines.length; i++) {
+                    for (let j = 0; j < gunLines[i].length; j++) {
+                        if (gunLines[i][j] == "X") {
+                            setGrid(grid, j + gunOffset.x, i + gunOffset.y, true)
+                        }
                     }
                 }
             }
         
+            spawnGliderGun()
+        
             const urlParams = new URLSearchParams(location.search)
             const highSpeedModeActive = urlParams.has("highspeed")
         
-            const updateIntervalMs = highSpeedModeActive ? 100 : 1000
+            let updateIntervalMs = highSpeedModeActive ? 100 : 1000
         
             let loopTimeout = null
         
@@ -511,7 +525,7 @@
                     y: Math.floor(clickPos.y / (canvas.width / gridSize.x)),
                 }
         
-                const value = getGrid(grid, gridSize.x, gridSize.y)
+                const value = getGrid(grid, gridPos.x, gridPos.y)
                 setGrid(grid, gridPos.x, gridPos.y, !value)
                 
                 if (loopTimeout !== null) {
@@ -531,6 +545,62 @@
         
             resizeCanvas()
             window.addEventListener("resize", resizeCanvas)
+        
+            function activateSecret() {
+                for (const element of document.body.querySelectorAll("*")) {
+                    if (element !== canvas) {
+                        element.remove()
+                    }
+                }
+        
+                document.body.style.overflow = "hidden"
+                document.body.style.minHeight = "100%"
+                GAME_OF_LIFE_TRANSPARENCY = 1
+            }
+        
+            function clearGrid() {
+                for (let x = 0; x < gridSize.x; x++) {
+                    for (let y = 0; y < gridSize.y; y++) {
+                        setGrid(grid, x, y, false)
+                    }
+                }
+            }
+        
+            const activationCodes = {
+                "activategameoflife": activateSecret,
+                "clear": clearGrid,
+                "blackandwhite": () => BLACK_WHITE_MODE = !BLACK_WHITE_MODE,
+                "slow": () => updateIntervalMs = 1000,
+                "fast": () => updateIntervalMs = 100,
+                "superslow": () => updateIntervalMs = 3000,
+                "turbo": () => updateIntervalMs = 10,
+                "spawnglidergun": spawnGliderGun
+            }
+        
+            console.log("secret activation codes (type): " + Array.from(Object.keys(activationCodes)).join(", "))
+        
+            const activationCodeProgress = new Map(Array.from(Object.keys(activationCodes)).map(c => [c, 0]))
+        
+            addEventListener("keydown", event => {
+                for (const [letters, activationFunc] of Object.entries(activationCodes)) {
+                    let progress = activationCodeProgress.get(letters)
+        
+                    const neededLetter = letters[progress]
+            
+                    if (event.key == neededLetter) {
+                        if (progress < letters.length - 1) {
+                            progress++
+                        } else {
+                            progress = 0
+                            activationFunc()
+                        }
+                    } else {
+                        progress = 0
+                    }
+        
+                    activationCodeProgress.set(letters, progress)
+                }
+            })
         }
         </script>
         <!-- END -->
