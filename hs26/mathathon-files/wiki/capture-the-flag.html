@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mathathon Wiki | Capture the Flag (capture-the-flag)</title>
+        <meta name="description" content="Mathathon wiki: Capture the Flag (capture-the-flag)" />
+        <link rel="icon" type="image/svg+xml" href="../mathathon-assets/logo/logo.svg" />
+        <link rel="stylesheet" href="../default_style.css" />
+        <link rel="stylesheet" href="../mathathon-assets/mathathon.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            main code {
+                background: #eeeeee;
+                border: 1px solid #d2d2d2;
+                border-radius: 0.3rem;
+                padding: 0.08rem 0.28rem;
+            }
+
+            main pre {
+                background: #eeeeee;
+                border: 1px solid #d2d2d2;
+                border-radius: 0.55rem;
+                overflow-x: auto;
+                padding: 0.85rem 1rem;
+            }
+
+            main pre code {
+                background: transparent;
+                border: 0;
+                border-radius: 0;
+                padding: 0;
+            }
+
+            main blockquote {
+                border-left: 0.32rem solid #5c78d8;
+                background: color-mix(in srgb, #5c78d8 10%, transparent);
+                margin: 0;
+                padding: 0.45rem 0.9rem;
+            }
+
+            main img {
+                display: block;
+                height: auto;
+                margin: 0.85rem auto;
+                max-height: 400px;
+                max-width: 100%;
+                object-fit: contain;
+            }
+
+            body[data-style="dark"] main code {
+                background: #2a2a2a;
+                border-color: #4a4a4a;
+            }
+
+            body[data-style="dark"] main pre {
+                background: #2a2a2a;
+                border-color: #4a4a4a;
+            }
+
+            body[data-style="dark"] main blockquote {
+                border-left-color: #8ea2ff;
+                background: color-mix(in srgb, #8ea2ff 16%, transparent);
+            }
+        </style>
+    </head>
+    <body class="mathathon-shell" data-style="light" data-page="wiki" style="--header-max-width: 800px; --footer-max-width: 800px">
+        <canvas id="game-of-life-background"></canvas>
+
+        <header class="at-top">
+            <div class="header-content">
+                <a href="../index.html" class="logo-container">
+                    <img
+                        src="../mathathon-assets/logo/logo.svg"
+                        class="logo"
+                        alt="Mathathon logo"
+                    />
+                    <div class="logo-text">Mathathon</div>
+                </a>
+                <div class="link-island">
+                    <a data-nav="overview" href="../index.html">
+                        <span lang="en">Overview</span>
+                        <span lang="de">&Uuml;bersicht</span>
+                    </a>
+                    <a data-nav="leaderboard" href="../leaderboard/index.html">
+                        <span lang="en">Leaderboard</span>
+                        <span lang="de">Rangliste</span>
+                    </a>
+                    <a data-nav="submission" href="/submission/">
+                        <span lang="en">Submission</span>
+                        <span lang="de">Einreichung</span>
+                    </a>
+                    <a class="change-lang-button"></a>
+                </div>
+                <div class="hamburger-icon" tabindex="0">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+            <div class="header-drop-menu">
+                <a data-nav="overview" lang="en" href="../index.html">Overview</a>
+                <a data-nav="overview" lang="de" href="../index.html">&Uuml;bersicht</a>
+                <a data-nav="leaderboard" lang="en" href="../leaderboard/index.html">Leaderboard</a>
+                <a data-nav="leaderboard" lang="de" href="../leaderboard/index.html">Rangliste</a>
+                <a data-nav="submission" lang="en" href="/submission/">Submission</a>
+                <a data-nav="submission" lang="de" href="/submission/">Einreichung</a>
+                <a class="change-lang-button"></a>
+            </div>
+        </header>
+        <div class="header-placeholder"></div>
+
+        <main class="mathathon-main" style="max-width: 1000px">
+            <p><a href="index.html">Back to wiki index</a></p>
+<h1 id="capture-the-flag-capture-the-flag">Capture the Flag (<code>capture-the-flag</code>)</h1>
+<h2 id="concept">Concept</h2>
+<p>The game is played on a 29 by 29 grid by two teams of two players. Players 0 and 1 are the blue team. Players 2 and 3 are the red team. Each team tries to take the enemy flag and return it to its own territory, thereby winning the game. Players also have hydration, can be caught in enemy territory, and respawn 30 rounds after being caught.</p>
+<h2 id="details">Details</h2>
+<ul>
+<li>The rows are numbered 0 to 28. The columns are numbered 0 to 28. The top left corner is represented as <code>x=0 y=0</code>, while the bottom right corner is represented as <code>x=28 y=28</code>.</li>
+<li>Players 0 and 1 start at <code>x=0 y=0</code>. Players 2 and 3 start at <code>x=28 y=28</code>. The blue flag starts at <code>x=0 y=0</code>. The red flag starts at <code>x=28 y=28</code>. Blue players respawn at <code>x=28 y=0</code>. Red players respawn at <code>x=0 y=28</code>.</li>
+<li>The board contains randomly generated obstacles. Moving into an obstacle or outside the board does not kill the player; the player simply stays in place.</li>
+<li>The oasis is the square from <code>x=12 y=12</code> to <code>x=16 y=16</code>, inclusive.</li>
+<li>Blue territory is every non-oasis cell with <code>y &lt;= 13</code>. Red territory is every non-oasis cell with <code>y &gt;= 15</code>. The remaining cells are neutral.</li>
+<li>Every player starts with 140 hydration. After movement, a player loses 2 hydration if they are in their own territory and 1 hydration otherwise.</li>
+<li>If a player is in the oasis, their hydration is refilled to 140 after the hydration loss is applied. If a player&#x27;s hydration reaches 0 or less, that player dies.</li>
+<li>A player in enemy territory dies if any living opponent is within one cell horizontally, vertically or diagonally.</li>
+<li>When a player dies, they drop any carried flag, move to <code>x=-1 y=-1</code>, have hydration 0, and respawn after 30 turns.</li>
+<li>If a player gives invalid output, crashes, times out, or otherwise fails to answer, they are permanently disqualified and do not respawn.</li>
+<li>To pick up a flag, a player must move into the flag position. If a player enters their home territory while carrying the flag, their team captures the flag and wins the game, unless both teams capture the flags in the same round, in which case it&#x27;s a draw.</li>
+<li>If a player carrying the flag is caught, dies, or is disqualified, the flag is reset to its initial position.</li>
+<li>If two players try to pick up the flag in the same round, only the player of lower game index receives the flag.</li>
+<li>If both players on a team are disqualified, the other team wins. If both teams are fully disqualified, the game is a draw.</li>
+<li>The game ends after 512 turns if no team has captured. In that case the game is a draw.</li>
+<li>Winning players receive 3 points, Losing players receive 0 points. If the game ends in a draw, all players receive 1 point.</li>
+</ul>
+<h2 id="input">Input</h2>
+<p>In round 0, your program receives two input lines before being prompted for output. The first line is the full board as 841 characters. A <code>#</code> means obstacle and a <code>.</code> means open cell. The second line is the current player state.</p>
+<p>In every later round, your program only receives the state line.</p>
+<p>The state line contains four values for each relevant player: <code>x y hydration hasFlag</code>. <code>hasFlag</code> is <code>1</code> if that player is carrying the enemy flag and <code>0</code> otherwise. The order is always: your own player, your teammate, then the two enemy players in game-index order.</p>
+<p>Dead or respawning players are represented by <code>x=-1 y=-1 hydration=0 hasFlag=0</code>.</p>
+<h2 id="output">Output</h2>
+<p>In every round, you may only output either <code>u</code>, <code>d</code>, <code>l</code>, <code>r</code> or <code>s</code>, representing up, down, left, right and stay.</p>
+<blockquote>Your output must always be followed by <code>\n</code>. Make sure to flush your output. If you&#x27;re writing Python code, <code>print(&quot;s&quot;)</code> is enough.</blockquote>
+<h2 id="example-gamelog">Example Gamelog</h2>
+<pre><code>GAME capture-the-flag
+PLAYERS p0 p1 p2 p3
+
+
+ROUND 0
+
+PLAYER 0
+IN .............#...#.......#............#...#...#...#...#.##.........#...........#.....#..###.###.#...#...#####.....#..............#..................###.###...#...#............................#..............###.#####.#####.###.....##.........#...................##.......#.....###.###.###.#..........#.................#..#######.#.#.......###.#.###............#...........#......###.#.#.#.#.....#.#.#.###........#.#.#.#.....#.#.#.#........###.#.#.#.....#.#.#.#.###......#...........#............###.#.###.......#.#.#######..#.................#..........#.###.###.###.....#.......##...................#.........##.....###.#####.#####.###..............#............................#...#...###.###..................#..............#.....#####...#...#.###.###..#.....#...........#.........##.#...#...#...#...#............#.......#...#.............
+IN 0 0 140 0 0 0 140 0 28 28 140 0 28 28 140 0
+OUT r
+
+PLAYER 1
+IN .............#...#.......#............#...#...#...#...#.##.........#...........#.....#..###.###.#...#...#####.....#..............#..................###.###...#...#............................#..............###.#####.#####.###.....##.........#...................##.......#.....###.###.###.#..........#.................#..#######.#.#.......###.#.###............#...........#......###.#.#.#.#.....#.#.#.###........#.#.#.#.....#.#.#.#........###.#.#.#.....#.#.#.#.###......#...........#............###.#.###.......#.#.#######..#.................#..........#.###.###.###.....#.......##...................#.........##.....###.#####.#####.###..............#............................#...#...###.###..................#..............#.....#####...#...#.###.###..#.....#...........#.........##.#...#...#...#...#............#.......#...#.............
+IN 0 0 140 0 0 0 140 0 28 28 140 0 28 28 140 0
+OUT l
+
+PLAYER 2
+IN .............#...#.......#............#...#...#...#...#.##.........#...........#.....#..###.###.#...#...#####.....#..............#..................###.###...#...#............................#..............###.#####.#####.###.....##.........#...................##.......#.....###.###.###.#..........#.................#..#######.#.#.......###.#.###............#...........#......###.#.#.#.#.....#.#.#.###........#.#.#.#.....#.#.#.#........###.#.#.#.....#.#.#.#.###......#...........#............###.#.###.......#.#.#######..#.................#..........#.###.###.###.....#.......##...................#.........##.....###.#####.#####.###..............#............................#...#...###.###..................#..............#.....#####...#...#.###.###..#.....#...........#.........##.#...#...#...#...#............#.......#...#.............
+IN 28 28 140 0 28 28 140 0 0 0 140 0 0 0 140 0
+OUT s
+
+PLAYER 3
+IN .............#...#.......#............#...#...#...#...#.##.........#...........#.....#..###.###.#...#...#####.....#..............#..................###.###...#...#............................#..............###.#####.#####.###.....##.........#...................##.......#.....###.###.###.#..........#.................#..#######.#.#.......###.#.###............#...........#......###.#.#.#.#.....#.#.#.###........#.#.#.#.....#.#.#.#........###.#.#.#.....#.#.#.#.###......#...........#............###.#.###.......#.#.#######..#.................#..........#.###.###.###.....#.......##...................#.........##.....###.#####.#####.###..............#............................#...#...###.###..................#..............#.....#####...#...#.###.###..#.....#...........#.........##.#...#...#...#...#............#.......#...#.............
+IN 28 28 140 0 28 28 140 0 0 0 140 0 0 0 140 0
+OUT u
+
+
+ROUND 1
+
+PLAYER 0
+IN 1 0 138 0 0 0 138 0 28 28 138 0 28 27 138 0
+OUT u
+
+PLAYER 1
+IN 0 0 138 0 1 0 138 0 28 28 138 0 28 27 138 0
+OUT r
+
+PLAYER 2
+IN 28 28 138 0 28 27 138 0 1 0 138 0 0 0 138 0
+OUT l
+
+PLAYER 3
+IN 28 27 138 0 28 28 138 0 1 0 138 0 0 0 138 0
+OUT l
+
+...</code></pre>
+<p><img src="md/assets/ctf-example.png" alt="Screenshot of game after log" /></p>
+        </main>
+
+        <footer>
+            <div class="link-grid">
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Sitemap</span>
+                        <span lang="de">Unterseiten</span>
+                    </div>
+                    <a class="group-item" href="../index.html">
+                        <span lang="en">Overview</span>
+                        <span lang="de">&Uuml;bersicht</span>
+                    </a>
+                    <a class="group-item" href="../play/index.html">
+                        <span lang="en">Play</span>
+                        <span lang="de">Spielen</span>
+                    </a>
+                    <a class="group-item" href="/submission/">
+                        <span lang="en">Submission</span>
+                        <span lang="de">Einreichung</span>
+                    </a>
+                    <a class="group-item" href="/wiki/">Wiki</a>
+                    <a class="group-item" href="../admin/index.html">
+                        <span lang="en">Admin</span>
+                        <span lang="de">Admin</span>
+                    </a>
+                </div>
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Socials</span>
+                        <span lang="de">Medien</span>
+                    </div>
+                    <a class="group-item" href="https://www.instagram.com/recmaths.zurich/">
+                        <span lang="en">Instagram</span>
+                        <span lang="de">Instagram</span>
+                    </a>
+                    <a class="group-item" href="https://chat.whatsapp.com/CIGv32Pj84x2Ee4H5B6oRA">
+                        <span lang="en">WhatsApp</span>
+                        <span lang="de">WhatsApp</span>
+                    </a>
+                    <a class="group-item" href="https://github.com/recmaths-zurich/recmaths-website">
+                        <span lang="en">GitHub</span>
+                        <span lang="de">GitHub</span>
+                    </a>
+                </div>
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Contact</span>
+                        <span lang="de">Kontakt</span>
+                    </div>
+                    <a class="group-item" href="https://www.instagram.com/recmaths.zurich/">
+                        <span lang="en">Instagram Chat</span>
+                        <span lang="de">Instagram Chat</span>
+                    </a>
+                    <a class="group-item" href="mailto:president@recmaths.ch">
+                        <span lang="en">Email</span>
+                        <span lang="de">Email</span>
+                    </a>
+                </div>
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Legal</span>
+                        <span lang="de">Legales</span>
+                    </div>
+                    <a class="group-item" href="../impressum/index.html">
+                        <span lang="en">Imprint</span>
+                        <span lang="de">Impressum</span>
+                    </a>
+                    <a class="group-item" href="../data-privacy/index.html">
+                        <span lang="en">Privacy Policy</span>
+                        <span lang="de">Datenschutz</span>
+                    </a>
+                </div>
+            </div>
+            <hr />
+            <div class="footer-text">
+                <span lang="en" class="text">Made with &lt;3 for RecMaths Zurich (<output data-fill="footer-year"></output>)</span>
+                <span lang="de" class="text">Erstellt mit &lt;3 f&uuml;r RecMaths Z&uuml;rich (<output data-fill="footer-year"></output>)</span>
+                <button class="theme-changer" id="change-style-a">
+                    <span lang="en">Change Theme</span>
+                    <span lang="de">Hell/Dunkel</span>
+                </button>
+            </div>
+        </footer>
+
+        <script type="module" src="../mathathon-assets/js/entries/overview-page.js"></script>
+    </body>
+</html>

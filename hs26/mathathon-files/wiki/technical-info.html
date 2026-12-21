@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mathathon Wiki | Technical Info</title>
+        <meta name="description" content="Mathathon wiki: Technical Info" />
+        <link rel="icon" type="image/svg+xml" href="../mathathon-assets/logo/logo.svg" />
+        <link rel="stylesheet" href="../default_style.css" />
+        <link rel="stylesheet" href="../mathathon-assets/mathathon.css" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,200..800;1,200..800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            main code {
+                background: #eeeeee;
+                border: 1px solid #d2d2d2;
+                border-radius: 0.3rem;
+                padding: 0.08rem 0.28rem;
+            }
+
+            main pre {
+                background: #eeeeee;
+                border: 1px solid #d2d2d2;
+                border-radius: 0.55rem;
+                overflow-x: auto;
+                padding: 0.85rem 1rem;
+            }
+
+            main pre code {
+                background: transparent;
+                border: 0;
+                border-radius: 0;
+                padding: 0;
+            }
+
+            main blockquote {
+                border-left: 0.32rem solid #5c78d8;
+                background: color-mix(in srgb, #5c78d8 10%, transparent);
+                margin: 0;
+                padding: 0.45rem 0.9rem;
+            }
+
+            main img {
+                display: block;
+                height: auto;
+                margin: 0.85rem auto;
+                max-height: 400px;
+                max-width: 100%;
+                object-fit: contain;
+            }
+
+            body[data-style="dark"] main code {
+                background: #2a2a2a;
+                border-color: #4a4a4a;
+            }
+
+            body[data-style="dark"] main pre {
+                background: #2a2a2a;
+                border-color: #4a4a4a;
+            }
+
+            body[data-style="dark"] main blockquote {
+                border-left-color: #8ea2ff;
+                background: color-mix(in srgb, #8ea2ff 16%, transparent);
+            }
+        </style>
+    </head>
+    <body class="mathathon-shell" data-style="light" data-page="wiki" style="--header-max-width: 800px; --footer-max-width: 800px">
+        <canvas id="game-of-life-background"></canvas>
+
+        <header class="at-top">
+            <div class="header-content">
+                <a href="../index.html" class="logo-container">
+                    <img
+                        src="../mathathon-assets/logo/logo.svg"
+                        class="logo"
+                        alt="Mathathon logo"
+                    />
+                    <div class="logo-text">Mathathon</div>
+                </a>
+                <div class="link-island">
+                    <a data-nav="overview" href="../index.html">
+                        <span lang="en">Overview</span>
+                        <span lang="de">&Uuml;bersicht</span>
+                    </a>
+                    <a data-nav="leaderboard" href="../leaderboard/index.html">
+                        <span lang="en">Leaderboard</span>
+                        <span lang="de">Rangliste</span>
+                    </a>
+                    <a data-nav="submission" href="/submission/">
+                        <span lang="en">Submission</span>
+                        <span lang="de">Einreichung</span>
+                    </a>
+                    <a class="change-lang-button"></a>
+                </div>
+                <div class="hamburger-icon" tabindex="0">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+            <div class="header-drop-menu">
+                <a data-nav="overview" lang="en" href="../index.html">Overview</a>
+                <a data-nav="overview" lang="de" href="../index.html">&Uuml;bersicht</a>
+                <a data-nav="leaderboard" lang="en" href="../leaderboard/index.html">Leaderboard</a>
+                <a data-nav="leaderboard" lang="de" href="../leaderboard/index.html">Rangliste</a>
+                <a data-nav="submission" lang="en" href="/submission/">Submission</a>
+                <a data-nav="submission" lang="de" href="/submission/">Einreichung</a>
+                <a class="change-lang-button"></a>
+            </div>
+        </header>
+        <div class="header-placeholder"></div>
+
+        <main class="mathathon-main" style="max-width: 1000px">
+            <p><a href="index.html">Back to wiki index</a></p>
+<h1 id="technical-info">Technical Info</h1>
+<p>In this page you can find information about the environment in which your code will be running.</p>
+<h2 id="supported-submission-languages">Supported Submission Languages</h2>
+<ul>
+<li>Python 3.14</li>
+<li>C++ (GCC 14.2.0)</li>
+<li>C (GCC 14.2.0)</li>
+<li>Binary</li>
+</ul>
+<h3 id="python-modules">Python Modules</h3>
+<p>All core Python modules are provided, excluding around 10 core modules which are unlikely to be required by your code. No additional Python modules are provided.</p>
+<h3 id="c-c-compilation">C/C++ Compilation</h3>
+<p>C and C++ compilation is done through GCC 14.2.0 and does not specify any additional libraries to link with. It will also use the <code>-O2</code> option to enable optimizations.</p>
+<h3 id="binary-format">Binary Format</h3>
+<p>If you want to submit an already compiled binary, it must be a binary built for <code>x86_64-linux</code>.</p>
+<h2 id="run-environment">Run Environment</h2>
+<p>The code will run in a restricted environment where most things are read-only. You should not expect to find any library present other than glibc. If you have a specific question about the environment, please come talk to staff.</p>
+        </main>
+
+        <footer>
+            <div class="link-grid">
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Sitemap</span>
+                        <span lang="de">Unterseiten</span>
+                    </div>
+                    <a class="group-item" href="../index.html">
+                        <span lang="en">Overview</span>
+                        <span lang="de">&Uuml;bersicht</span>
+                    </a>
+                    <a class="group-item" href="../play/index.html">
+                        <span lang="en">Play</span>
+                        <span lang="de">Spielen</span>
+                    </a>
+                    <a class="group-item" href="/submission/">
+                        <span lang="en">Submission</span>
+                        <span lang="de">Einreichung</span>
+                    </a>
+                    <a class="group-item" href="/wiki/">Wiki</a>
+                    <a class="group-item" href="../admin/index.html">
+                        <span lang="en">Admin</span>
+                        <span lang="de">Admin</span>
+                    </a>
+                </div>
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Socials</span>
+                        <span lang="de">Medien</span>
+                    </div>
+                    <a class="group-item" href="https://www.instagram.com/recmaths.zurich/">
+                        <span lang="en">Instagram</span>
+                        <span lang="de">Instagram</span>
+                    </a>
+                    <a class="group-item" href="https://chat.whatsapp.com/CIGv32Pj84x2Ee4H5B6oRA">
+                        <span lang="en">WhatsApp</span>
+                        <span lang="de">WhatsApp</span>
+                    </a>
+                    <a class="group-item" href="https://github.com/recmaths-zurich/recmaths-website">
+                        <span lang="en">GitHub</span>
+                        <span lang="de">GitHub</span>
+                    </a>
+                </div>
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Contact</span>
+                        <span lang="de">Kontakt</span>
+                    </div>
+                    <a class="group-item" href="https://www.instagram.com/recmaths.zurich/">
+                        <span lang="en">Instagram Chat</span>
+                        <span lang="de">Instagram Chat</span>
+                    </a>
+                    <a class="group-item" href="mailto:president@recmaths.ch">
+                        <span lang="en">Email</span>
+                        <span lang="de">Email</span>
+                    </a>
+                </div>
+                <div class="link-group">
+                    <div class="group-header">
+                        <span lang="en">Legal</span>
+                        <span lang="de">Legales</span>
+                    </div>
+                    <a class="group-item" href="../impressum/index.html">
+                        <span lang="en">Imprint</span>
+                        <span lang="de">Impressum</span>
+                    </a>
+                    <a class="group-item" href="../data-privacy/index.html">
+                        <span lang="en">Privacy Policy</span>
+                        <span lang="de">Datenschutz</span>
+                    </a>
+                </div>
+            </div>
+            <hr />
+            <div class="footer-text">
+                <span lang="en" class="text">Made with &lt;3 for RecMaths Zurich (<output data-fill="footer-year"></output>)</span>
+                <span lang="de" class="text">Erstellt mit &lt;3 f&uuml;r RecMaths Z&uuml;rich (<output data-fill="footer-year"></output>)</span>
+                <button class="theme-changer" id="change-style-a">
+                    <span lang="en">Change Theme</span>
+                    <span lang="de">Hell/Dunkel</span>
+                </button>
+            </div>
+        </footer>
+
+        <script type="module" src="../mathathon-assets/js/entries/overview-page.js"></script>
+    </body>
+</html>
