@@ -433,7 +433,7 @@ class MilitaryGame {
 
             const canvasPos = this.vertexToCanvasPos(vertex, canvas)
             context.strokeStyle = foregroundColor
-            context.lineWidth = canvas.height / 100
+            context.lineWidth = Math.max(canvas.height / 100, 4)
 
             if (selectedVertex === vertex) {
                 context.setLineDash([])
