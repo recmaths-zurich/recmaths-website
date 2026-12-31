@@ -10,6 +10,7 @@ function getNodeRadiusPixels(canvas) {
 const player0Color = "#c22ff1"
 const player1Color = "#62db3d"
 const moveAnimationMs = 500
+const minComputerThinkMs = 1000
 
 function smoothstep(t) {
     return Math.max(Math.min(t * t * (3 - 2 * t), 1), 0)
@@ -371,8 +372,12 @@ class MilitaryGame {
     drawToCanvas(context, selectedVertex) {
         const canvas = context.canvas
 
-        const foregroundColor = "black"
-        const backgroundColor = "white"
+        let foregroundColor = "black"
+        let backgroundColor = "white"
+
+        if (document.body.dataset.style === "dark") {
+            [foregroundColor, backgroundColor] = [backgroundColor, foregroundColor]
+        }
 
         canvas.width = canvas.clientWidth
         canvas.height = canvas.clientHeight
@@ -386,6 +391,7 @@ class MilitaryGame {
         context.fillRect(0, 0, canvas.width, canvas.height)
         context.fill()
         context.globalAlpha = 1
+        context.clearRect(0, 0, canvas.width, canvas.height)
 
         const clickableVertices = this.getClickableVertices(selectedVertex)
 
@@ -528,12 +534,19 @@ function getObviousSelectionForVertex() {
 //     return null
 // }
 
-function buildStateGraph(game) {
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms))
+}
+
+async function buildStateGraph(game) {
     const initialGame = game.makeGameCopy()
     const positionExploreStack = [initialGame]
     const visitedPositions = new Map([[initialGame.toUniqueStateString(), initialGame]])
 
+    let roundIndex = 0
     while (positionExploreStack.length > 0) {
+        roundIndex++
+
         const currGame = positionExploreStack.shift()
         currGame.children = []
 
@@ -552,15 +565,19 @@ function buildStateGraph(game) {
             }
             currGame.children.push(visitedPositions.get(newStateString))
         }
+
+        if (roundIndex % 100 === 0) {
+            await sleep(0)
+        }
     }
 
     return visitedPositions
 }
 
-function buildWinGraph(game) {
+async function buildWinGraph(game) {
     game ??= militaryGame
 
-    const stateGraph = buildStateGraph(game)
+    const stateGraph = await buildStateGraph(game)
     const allGames = Array.from(stateGraph.values())
 
     // mark all positions that are winning for p0
@@ -581,6 +598,8 @@ function buildWinGraph(game) {
     // mark for each successor game until no new marks happen
     let roundCount = 0
     while (markCount > 0) {
+        await sleep(0)
+
         markCount = 0
         roundCount++
 
@@ -632,13 +651,13 @@ function randomChoice(array) {
     return array[Math.floor(Math.random() * array.length)]
 }
 
-function getGoodMove(game, playerIndex) {
+async function getGoodMove(game, playerIndex) {
     game ??= militaryGame
     playerIndex ??= game.activePlayerIndex
 
     if (game.isOver()) return null
 
-    const stateGraph = buildWinGraph(game)
+    const stateGraph = await buildWinGraph(game)
 
     const legalMoves = game.getLegalMoves()
     const resultingPositions = legalMoves.map(move => {
@@ -649,12 +668,21 @@ function getGoodMove(game, playerIndex) {
     })
 
     if (playerIndex === 0) {
+        // in the first round, three moves are winning and its boring if it always chooses
+        // the best move, so choose one randomly without leaving correctness
+        if (game.turnCount === 0) {
+            return randomChoice([[5, 6], [1, 6], [11, 6]])
+        }
+
+        // look for move which is closest to a winning move (markIndex=0), choose one randomly
         const minMarkIndex = Math.min(...resultingPositions.map(p => p._markIndex))
         const goodMoves = legalMoves.filter((_, i) => {
             return resultingPositions[i]._markIndex === minMarkIndex
         })
+        console.log(`goodmovescore=${minMarkIndex}`)
         return randomChoice(goodMoves)
     } else {
+        // check if we can win immediately, if so do it
         const winningMoves = legalMoves.filter((_, i) => {
             return resultingPositions[i].getWinner() === 1
         })
@@ -662,10 +690,12 @@ function getGoodMove(game, playerIndex) {
             return randomChoice(winningMoves)
         }
 
+        // else look at "best" move
         const maxMarkIndex = Math.max(...resultingPositions.map(p => p._markIndex))
         const goodMoves = legalMoves.filter((_, i) => {
             return resultingPositions[i]._markIndex === maxMarkIndex
         })
+        console.log(`goodmovescore=${maxMarkIndex}`)
         return randomChoice(goodMoves)
     }
 
@@ -675,7 +705,7 @@ function getGoodMove(game, playerIndex) {
 gameCanvas.addEventListener("click", event => {
     const pos = canvasPosFromEvent(event)
     const newVertex = militaryGame.canvasPosToVertex(pos, gameCanvas)
-    if (newVertex === null) {
+    if (newVertex === null || militaryGame.activePlayerIndex === computerPlayerIndex) {
         return
     }
 
@@ -744,11 +774,25 @@ function updateInfoText(newText) {
     }
 }
 
-function makeAutomaticMoves() {
+let isBusyMakingAutomaticMove = false
+async function makeAutomaticMoves() {
+    if (isBusyMakingAutomaticMove) {
+        return
+    }
+
+    isBusyMakingAutomaticMove = true
     updateSelectionLanguage()
 
     if (militaryGame.activePlayerIndex === computerPlayerIndex) {
-        const winningMove = getGoodMove()
+        const beginComputeTime = performance.now()
+        const winningMove = await getGoodMove()
+        const timeDelta = performance.now() - beginComputeTime
+
+        // always take at least 500ms to make computer move
+        if (timeDelta < minComputerThinkMs) {
+            await sleep(minComputerThinkMs - timeDelta)
+        }
+
         if (winningMove !== null) {
             militaryGame.makeMove(...winningMove)
         }
@@ -768,6 +812,8 @@ function makeAutomaticMoves() {
     } else {
         updateInfoText("")
     }
+
+    isBusyMakingAutomaticMove = false
 }
 
 function graphicsLoop() {
